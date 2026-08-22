@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Bluewave | About — Smart Pool Care Vision & Mission</title>
+  
+  <!-- Google Fonts + Font Awesome 6 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* ----- LIGHT MODE (Aquatic / Teal theme) ----- */
+    :root {
+      --bg-body: #ffffff;
+      --text-body: #1b3b3a;
+      --header-bg: rgba(255, 255, 255, 0.96);
+      --header-shadow: 0 4px 12px rgba(0, 32, 30, 0.08);
+      --border-light: #d9f0ef;
+      --card-bg: #ffffff;
+      --footer-border: #cee9e6;
+      --text-muted: #2b6b66;
+      --pool-primary: #6CC0BA;
+      --pool-dark: #3d958e;
+      --pool-accent: #8fdad4;
+      --pool-light-bg: #e6f7f5;
+      --dropdown-bg: #ffffff;
+      --dropdown-border: #d1ece9;
+      --hover-bg: rgba(108, 192, 186, 0.12);
+      --btn-gradient-start: #6CC0BA;
+      --btn-gradient-end: #51aca5;
+      --logo-gradient-start: #6CC0BA;
+      --logo-gradient-end: #3d958e;
+      --hero-gradient-start: #1b3b3a;
+      --hero-gradient-end: #6CC0BA;
+      --card-glow: rgba(108, 192, 186, 0.2);
+    }
+
+    /* ----- DARK MODE: Black background + Grey cards (modern sleek) ----- */
+    .dark {
+      --bg-body: #000000;
+      --text-body: #f0f3f8;
+      --header-bg: rgba(0, 0, 0, 0.92);
+      --header-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+      --border-light: #2c2f36;
+      --card-bg: #1e1f24;
+      --footer-border: #1f2228;
+      --text-muted: #b0c4c2;
+      --pool-primary: #7fd4ce;
+      --pool-dark: #5db9b2;
+      --pool-accent: #a2e3dd;
+      --pool-light-bg: #0a0c10;
+      --dropdown-bg: #1e1f24;
+      --dropdown-border: #2e313a;
+      --hover-bg: rgba(108, 192, 186, 0.18);
+      --btn-gradient-start: #5cb0aa;
+      --btn-gradient-end: #7fd4ce;
+      --logo-gradient-start: #7fd4ce;
+      --logo-gradient-end: #5db9b2;
+      --hero-gradient-start: #eef2f8;
+      --hero-gradient-end: #7fd4ce;
+      --card-glow: rgba(127, 212, 206, 0.25);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-body);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Header & Navbar (consistent) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--header-bg);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--header-shadow);
+      transition: background-color 0.2s;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      font-size: 28px;
+      color: var(--pool-primary);
+      transition: transform 0.2s ease;
+    }
+
+    .logo:hover .logo-icon {
+      transform: scale(0.98);
+      color: var(--pool-dark);
+    }
+
+    .logo-text {
+      font-size: 24px;
+      font-weight: 800;
+      font-family: 'Playfair Display', serif;
+      background: linear-gradient(135deg, var(--logo-gradient-start), var(--logo-gradient-end));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.2px;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      color: var(--text-body);
+      transition: all 0.2s;
+    }
+
+    .nav-link:hover {
+      background-color: var(--hover-bg);
+      color: var(--pool-primary);
+    }
+
+    .nav-link.active {
+      background-color: var(--pool-primary);
+      color: #000000;
+    }
+    .dark .nav-link.active {
+      color: #000000;
+      background-color: var(--pool-accent);
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      padding-top: 0.5rem;
+      display: none;
+      min-width: 220px;
+    }
+
+    .dropdown:hover .dropdown-menu {
+      display: block;
+    }
+
+    .dropdown-inner {
+      background-color: var(--dropdown-bg);
+      border: 1px solid var(--dropdown-border);
+      border-radius: 1rem;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+      padding: 0.75rem 0;
+      backdrop-filter: blur(8px);
+    }
+
+    .dropdown-inner a {
+      display: block;
+      padding: 0.6rem 1.5rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--text-body);
+      transition: all 0.2s;
+    }
+
+    .dropdown-inner a:hover {
+      background-color: var(--pool-primary);
+      color: #0a0c10;
+      padding-left: 2rem;
+    }
+
+    .action-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .icon-btn {
+      width: 2.5rem;
+      height: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      color: var(--text-body);
+      transition: all 0.2s;
+    }
+
+    .icon-btn:hover {
+      background-color: var(--hover-bg);
+      color: var(--pool-primary);
+    }
+
+    .rtl-btn {
+      padding: 0 1rem;
+      height: 2.5rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      background: transparent;
+      border: none;
+      color: var(--text-body);
+      transition: all 0.2s;
+    }
+
+    .rtl-btn:hover {
+      background-color: var(--hover-bg);
+      color: var(--pool-primary);
+    }
+
+    .login-btn-header {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.5rem 1.5rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      border: 2px solid var(--pool-primary);
+      color: var(--pool-primary);
+      background: transparent;
+      text-decoration: none;
+      transition: all 0.2s;
+      font-size: 0.85rem;
+    }
+
+    .login-btn-header:hover {
+      background-color: var(--pool-primary);
+      color: #000000;
+      box-shadow: 0 4px 10px rgba(108, 192, 186, 0.3);
+    }
+
+    .hamburger {
+      display: none;
+      width: 2.5rem;
+      height: 2.5rem;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.5rem;
+      border: 2px solid var(--border-light);
+      background: transparent;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--text-body);
+    }
+
+    .mobile-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.7);
+      z-index: 998;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s;
+    }
+
+    .mobile-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-nav-menu {
+      position: fixed;
+      top: 0;
+      width: 80%;
+      max-width: 320px;
+      height: 100%;
+      background-color: var(--card-bg);
+      z-index: 999;
+      box-shadow: -8px 0 25px rgba(0, 0, 0, 0.5);
+      border-left: 4px solid var(--pool-primary);
+      overflow-y: auto;
+      padding: 90px 1.5rem 2rem;
+      transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    .dark .mobile-nav-menu {
+      background-color: #14161c;
+      border-left-color: var(--pool-accent);
+    }
+
+    html:not([dir="rtl"]) .mobile-nav-menu {
+      right: 0;
+      transform: translateX(100%);
+    }
+
+    html[dir="rtl"] .mobile-nav-menu {
+      left: 0;
+      transform: translateX(-100%);
+    }
+
+    .mobile-nav-menu.open {
+      transform: translateX(0) !important;
+    }
+
+    .mobile-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.8rem 1rem;
+      border-radius: 1rem;
+      border: 2px solid var(--border-light);
+      background: var(--card-bg);
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text-body);
+      margin-bottom: 0.75rem;
+      transition: all 0.2s;
+    }
+    .mobile-link.active {
+      background: var(--pool-primary);
+      color: #000000;
+      border-color: var(--pool-primary);
+    }
+    .mobile-link i {
+      width: 1.5rem;
+      color: var(--pool-primary);
+    }
+
+    /* MAIN CONTENT */
+    .main-content {
+      flex-grow: 1;
+      background: radial-gradient(circle at 10% 30%, rgba(108,192,186,0.05), transparent);
+    }
+    .dark .main-content {
+      background: radial-gradient(circle at 10% 30%, rgba(108,192,186,0.12), #000000);
+    }
+
+    /* HERO BANNER - FIXED PADDING & TEXT SPACING (no overflow, comfortable margins) */
+    .hero-banner {
+      position: relative;
+      background-image: linear-gradient(135deg, rgba(0,0,0,0.55), rgba(0,40,35,0.65)), url('https://images.unsplash.com/photo-1527097168617-74b2d49ee9f5?q=80&w=2070&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center 30%;
+      background-repeat: no-repeat;
+      padding: 6rem 2rem;
+      margin-bottom: 4rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .dark .hero-banner {
+      background-image: linear-gradient(135deg, rgba(0,0,0,0.75), rgba(0,30,28,0.85)), url('https://images.unsplash.com/photo-1527097168617-74b2d49ee9f5?q=80&w=2070&auto=format&fit=crop');
+    }
+    .hero-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      padding: 0 1rem;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      padding: 0.5rem 1.4rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: white;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .hero-content h1 {
+      font-size: 3.8rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      background: linear-gradient(125deg, #ffffff, #c8f2ef);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      max-width: 750px;
+      margin: 0 auto;
+      color: rgba(255,255,255,0.92);
+      font-weight: 500;
+      line-height: 1.5;
+      padding: 0 0.5rem;
+    }
+    @media (max-width: 760px) {
+      .hero-content h1 { font-size: 2.4rem; margin-bottom: 1rem; }
+      .hero-banner { padding: 3.5rem 1.2rem; margin-bottom: 2.5rem; }
+      .hero-content p { font-size: 1rem; max-width: 90%; }
+      .hero-badge { font-size: 0.75rem; padding: 0.4rem 1.2rem; margin-bottom: 1.2rem; }
+    }
+    @media (max-width: 480px) {
+      .hero-content h1 { font-size: 2rem; }
+      .hero-banner { padding: 2.5rem 1rem; }
+    }
+
+    /* ABOUT CONTAINER - consistent vertical spacing */
+    .about-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      text-align: left;
+      padding: 0 1.5rem;
+    }
+
+    /* Story Grid */
+    .story-grid {
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 5rem;
+    }
+    .story-text {
+      flex: 1.2;
+    }
+    .story-text p {
+      margin-bottom: 1rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+    .stats-mini {
+      display: flex;
+      gap: 2rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .stat-badge {
+      background: var(--hover-bg);
+      padding: 0.8rem 1.2rem;
+      border-radius: 2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      border: 1px solid var(--border-light);
+    }
+    .story-image {
+      flex: 0.7;
+      max-width: 380px;
+      border-radius: 2rem;
+      overflow: hidden;
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.2);
+      border: 1px solid var(--border-light);
+      transition: all 0.2s ease;
+      background: var(--card-bg);
+    }
+    .story-image img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+      aspect-ratio: 4 / 3;
+    }
+    .story-image:hover img {
+      transform: scale(1.02);
+    }
+    @media (max-width: 900px) {
+      .story-grid { flex-direction: column; }
+      .story-image { 
+        max-width: 100%; 
+        width: 100%;
+        flex: auto;
+      }
+      .story-text { flex: auto; }
+    }
+
+    /* Vision + Mission cards - improved padding & readability */
+    .vision-mission {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 0 0 5rem 0;
+    }
+    .vm-card {
+      background: var(--card-bg);
+      border-radius: 2rem;
+      padding: 2rem 2rem 2rem 2rem;
+      transition: all 0.3s ease;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 18px 30px -12px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .vm-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--pool-primary), var(--pool-accent));
+    }
+    .vm-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--pool-primary);
+      box-shadow: 0 28px 36px -12px var(--card-glow);
+    }
+    .vm-icon {
+      font-size: 2.8rem;
+      color: var(--pool-primary);
+      margin-bottom: 0.25rem;
+      line-height: 1;
+    }
+    .vm-card h3 {
+      font-size: 1.8rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      margin: 0.25rem 0 0.5rem 0;
+      letter-spacing: -0.2px;
+    }
+    .vm-card p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+    .vm-footer {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--pool-primary);
+      background: var(--hover-bg);
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      width: fit-content;
+      border: 1px solid var(--border-light);
+    }
+    .vm-footer i {
+      font-size: 1rem;
+    }
+
+    /* Values Grid - perfect spacing */
+    .values-section {
+      margin-bottom: 5rem;
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .value-item {
+      background: var(--card-bg);
+      border-radius: 1.8rem;
+      padding: 2rem 1.8rem;
+      text-align: center;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      border: 1px solid var(--border-light);
+      box-shadow: 0 6px 12px -6px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .value-item:hover {
+      transform: translateY(-6px);
+      border-color: var(--pool-primary);
+      box-shadow: 0 24px 28px -14px var(--card-glow);
+    }
+    .value-item i {
+      font-size: 2.6rem;
+      color: var(--pool-primary);
+      margin-bottom: 0.2rem;
+      transition: transform 0.2s ease;
+    }
+    .value-item:hover i {
+      transform: scale(1.02);
+    }
+    .value-item h4 {
+      font-weight: 700;
+      font-size: 1.4rem;
+      margin-bottom: 0.25rem;
+      letter-spacing: -0.2px;
+      color: var(--text-body);
+    }
+    .value-item p {
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      max-width: 90%;
+      margin: 0 auto;
+    }
+
+    /* TEAM SECTION */
+    .team-preview {
+      margin: 5rem 0 3rem 0;
+      text-align: center;
+    }
+    .team-simple {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+    .team-card {
+      background: var(--card-bg);
+      border-radius: 2.5rem;
+      padding: 2.5rem 1.8rem 2.5rem 1.8rem;
+      width: 320px;
+      min-width: 280px;
+      border: 1px solid var(--border-light);
+      transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1), box-shadow 0.3s;
+      backdrop-filter: blur(2px);
+      box-shadow: 0 20px 30px -14px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+    .team-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      border-color: var(--pool-primary);
+      box-shadow: 0 32px 40px -14px var(--card-glow);
+      background: var(--hover-bg);
+    }
+    .team-img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1.2rem;
+      border: 5px solid var(--pool-primary);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .team-card:hover .team-img {
+      transform: scale(1.02);
+      border-color: var(--pool-accent);
+    }
+    .team-card i {
+      font-size: 3.2rem;
+      background: var(--pool-light-bg);
+      padding: 1rem;
+      border-radius: 60%;
+      color: var(--pool-primary);
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+    .team-card h4 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      margin: 0.8rem 0 0.3rem;
+      letter-spacing: -0.3px;
+      color: var(--text-body);
+    }
+    .team-card p {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--pool-primary);
+      background: rgba(108, 192, 186, 0.15);
+      display: inline-block;
+      padding: 0.35rem 1.2rem;
+      border-radius: 40px;
+      margin-top: 0.6rem;
+      backdrop-filter: blur(4px);
+    }
+    @media (max-width: 720px) {
+      .team-card { width: 100%; max-width: 340px; padding: 1.8rem; }
+      .team-img { width: 120px; height: 120px; }
+      .team-card h4 { font-size: 1.5rem; }
+    }
+
+    /* CTA about spacing */
+    .cta-about {
+      margin: 4rem 0 2rem 0;
+      text-align: center;
+      padding: 2rem;
+      background: var(--hover-bg);
+      border-radius: 2rem;
+      border: 1px solid var(--border-light);
+    }
+    .btn-primary, .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.8rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pool-primary), var(--pool-dark));
+      color: #000;
+      box-shadow: 0 5px 12px rgba(108,192,186,0.3);
+    }
+    .btn-outline {
+      border: 2px solid var(--pool-primary);
+      color: var(--pool-primary);
+      background: transparent;
+    }
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--bg-body);
+      border-top: 1px solid var(--footer-border);
+      padding: 3rem 1.5rem 2rem;
+      margin-top: 2rem;
+    }
+    .footer-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .footer-col h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--pool-primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.85rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 2px solid var(--pool-primary);
+      display: inline-block;
+      padding-bottom: 0.25rem;
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col li {
+      margin-bottom: 0.6rem;
+    }
+    .footer-col a {
+      text-decoration: none;
+      color: var(--text-muted);
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .footer-col a:hover {
+      color: var(--pool-primary);
+      transform: translateX(4px);
+    }
+    .copyright {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(108, 192, 186, 0.25);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--hero-gradient-start), var(--hero-gradient-end));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .section-subhead {
+      font-size: 1rem;
+      color: var(--pool-primary);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+    
+    /* Responsive nav */
+    @media (max-width: 1280px) {
+      .desktop-nav { display: none; }
+      .hamburger { display: flex; }
+      .action-group .icon-btn, .action-group .rtl-btn, .action-group .login-btn-header { display: none; }
+    }
+    @media (min-width: 1281px) {
+      .mobile-nav-menu, .mobile-overlay { display: none; }
+      .hamburger { display: none; }
+    }
+    @media (max-width: 760px) {
+      .section-title { font-size: 1.8rem; }
+      .vm-card h3 { font-size: 1.6rem; }
+      .vm-card { padding: 1.5rem; }
+      .value-item { padding: 1.5rem 1.2rem; }
+      .value-item p { max-width: 100%; }
+      .about-container { padding: 0 1rem; }
+    }
+    button { background: none; border: none; cursor: pointer; }
+    .footer-col:first-child .logo {
+  display: inline-flex;
+  margin-bottom: 1.25rem;
+}
+
+.footer-col:first-child p {
+  margin-top: 0;
+  padding-top: 0.5rem;
+  line-height: 1.8;
+  max-width: 280px;
+}
+.nav-link.active {
+      background-color: var(--pool-primary);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-container">
+    <a href="#" class="logo">
+      <i class="fas fa-droplet logo-icon"></i>
+      <span class="logo-text">Bluewave</span>
+    </a>
+    <div class="desktop-nav">
+      <div class="dropdown">
+        <a href="index.html" class="nav-link">Home <i class="fas fa-caret-down"></i></a>
+        <div class="dropdown-menu"><div class="dropdown-inner"><a href="index.html">Home1</a><a href="home2.html">Home2</a></div></div>
+      </div>
+      <a href="about.html" class="nav-link active">About</a>
+      <a href="service.html" class="nav-link">Service</a>
+      <a href="Blog.html" class="nav-link">Blog</a>
+      <a href="pricing.html" class="nav-link">Pricing</a>
+      <a href="schedule.html" class="nav-link">Schedule</a>
+      <a href="faq.html" class="nav-link">FAQ</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="action-group">
+      <button id="themeToggle" class="icon-btn" aria-label="Dark mode"><i class="fas fa-moon"></i></button>
+      <button id="rtlToggle" class="rtl-btn"><span id="rtlButtonText">RTL</span></button>
+      <a href="signin.html" class="login-btn-header">Log in</a>
+      <button id="hamburger" class="hamburger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<div id="mobileOverlay" class="mobile-overlay"></div>
+<div id="mobileNavMenu" class="mobile-nav-menu">
+  <ul style="list-style: none;">
+    <li><a href="index.html" class="mobile-link"> Home1</a></li>
+    <li><a href="home2.html" class="mobile-link"> Home2</a></li>
+    <li><a href="about.html" class="mobile-link active"> About</a></li>
+    <li><a href="service.html" class="mobile-link"> service</a></li>
+    <li><a href="Blog.html" class="mobile-link">Blog</a></li>
+    <li><a href="pricing.html" class="mobile-link"> Pricing</a></li>
+    <li><a href="schedule.html" class="mobile-link"> Schedule</a></li>
+    <li><a href="faq.html" class="mobile-link"> FAQ</a></li>
+    <li><a href="contact.html" class="mobile-link"> Contact</a></li>
+    <li><a href="signin.html" class="mobile-link"> Login</a></li>
+  </ul>
+  <div style="margin-top: 2rem; border-top: 2px solid var(--border-light); padding-top: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem;">
+    <button id="mobileThemeToggle" class="mobile-link" style="justify-content: center;"><i class="fas fa-moon"></i> Dark Mode</button>
+    <button id="mobileRtlToggle" class="mobile-link" style="justify-content: center;"><span id="mobileRtlButtonText">RTL Mode</span></button>
+  </div>
+</div>
+
+<main class="main-content">
+  <!-- Fixed hero banner: corrected text padding with generous spacing and proper alignment -->
+  <div class="hero-banner">
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-droplet"></i> <span>pioneers in mobile pool care</span></div>
+      <h1>Where clarity meets innovation</h1>
+      <p>Bluewave was born to reinvent pool maintenance — merging AI-driven chemical balancing with a mobile-first ecosystem. We believe every pool deserves effortless brilliance.</p>
+    </div>
+  </div>
+
+  <div class="about-container">
+    <!-- Our Journey section -->
+    <div class="story-grid">
+      <div class="story-text">
+        <span class="section-subhead">OUR JOURNEY</span>
+        <h2 class="section-title">The wave of transformation</h2>
+        <p>Founded by aquatic engineers and tech visionaries, Bluewave emerged from a simple idea: pool owners shouldn't struggle with murky water or toxic chemicals. Today, we serve thousands of residential and commercial pools with precision sensors, eco-friendly chemistry, and real‑time mobile insights.</p>
+        <p>Our fleet of smart service units combine robotic cleaning and automated chemical injection, reducing waste and delivering the cleanest, safest swimming experience. Every drop of innovation carries our promise: smarter chemistry, sustainable future.</p>
+        <div class="stats-mini">
+          <div class="stat-badge"><i class="fas fa-water"></i> <span>+15k pools maintained</span></div>
+          <div class="stat-badge"><i class="fas fa-map-marked-alt"></i> <span>4 states & growing</span></div>
+          <div class="stat-badge"><i class="fas fa-robot"></i> <span>98% eco-efficiency</span></div>
+        </div>
+      </div>
+      <div class="story-image">
+        <img src="https://images.unsplash.com/photo-1563299796-17596ed6b017?w=600&auto=format" alt="Bluewave smart pool cleaning" loading="lazy">
+      </div>
+    </div>
+
+    <!-- Vision & Mission -->
+    <div class="vision-mission">
+      <div class="vm-card">
+        <div class="vm-icon"><i class="fas fa-eye"></i></div>
+        <h3>Our Vision</h3>
+        <p>To become the global standard for smart, sustainable pool maintenance — where every pool is a crystal-clear oasis managed through seamless mobile technology, zero chemical waste, and absolute peace of mind for owners.</p>
+        <div class="vm-footer"><i class="fas fa-leaf"></i> A future of autonomous water health</div>
+      </div>
+      <div class="vm-card">
+        <div class="vm-icon"><i class="fas fa-bullseye"></i></div>
+        <h3>Our Mission</h3>
+        <p>Empower pool owners and professionals with an intelligent, eco-conscious platform that automates chemical balancing, proactive cleaning schedules, and data-driven service — delivering sparkling water with minimal environmental footprint.</p>
+        <div class="vm-footer"><i class="fas fa-chart-line"></i> Sustainable chemistry + AI precision</div>
+      </div>
+    </div>
+
+    <!-- Core values -->
+    <div class="values-section">
+      <span class="section-subhead">WHAT WE STAND FOR</span>
+      <h2 class="section-title">The Bluewave principles</h2>
+      <div class="values-grid">
+        <div class="value-item"><i class="fas fa-microchip"></i><h4>Smart Innovation</h4><p>IoT sensors, real‑time balancing and mobile alerts at your fingertips.</p></div>
+        <div class="value-item"><i class="fas fa-hand-sparkles"></i><h4>Eco-First</h4><p>Low-chlorine, mineral-based alternatives and water conservation.</p></div>
+        <div class="value-item"><i class="fas fa-chart-line"></i><h4>Total Transparency</h4><p>Live service logs, chemical reports and price predictability.</p></div>
+      </div>
+    </div>
+
+    <!-- Enhanced Team Section -->
+    <div class="team-preview">
+      <span class="section-subhead">THE EXPERTS</span>
+      <h2 class="section-title">Masters of water chemistry</h2>
+      <div class="team-simple">
+        <div class="team-card">
+          <img class="team-img" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Dr. Elena Maris">
+          <h4>Dr. Elena Maris</h4>
+          <p>Chief Chemist & CTO</p>
+        </div>
+        <div class="team-card">
+          <img class="team-img" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Marcus Velez">
+          <h4>Marcus Velez</h4>
+          <p>Head of Mobile Operations</p>
+        </div>
+        <div class="team-card">
+          <img class="team-img" src="https://randomuser.me/api/portraits/women/45.jpg" alt="Sofia Chen">
+          <h4>Sofia Chen</h4>
+          <p>Eco-Tech Director</p>
+        </div>
+      </div>
+      <p style="margin-top: 2rem; font-size: 0.95rem; color: var(--text-muted); max-width: 600px; margin-left: auto; margin-right: auto;">Industry leaders in hydro-chemistry, smart diagnostics and sustainable purification — dedicated to redefining pool clarity.</p>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-about">
+      <i class="fas fa-water" style="font-size: 2rem; color: var(--pool-primary); margin-bottom: 1rem; display: inline-block;"></i>
+      <h3 class="section-title" style="font-size: 1.8rem;">Join the Bluewave movement</h3>
+      <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 1.5rem;">Experience smarter, chemical-balanced, eco-friendly pool care. Let's transform your pool into a pure oasis.</p>
+      <div class="cta-group">
+        <a href="signin.html" class="btn-primary"><i class="fas fa-calendar-check"></i> Request Demo</a>
+        <a href="#" class="btn-outline"><i class="fas fa-comment-dots"></i> Contact Experts</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-col"><a href="index.html" class="logo" style="margin-bottom:1rem;display:inline-flex;"><i class="fas fa-droplet logo-icon"></i><span class="logo-text">Bluewave</span></a><p style="color: var(--text-muted); font-size:0.85rem;">Professional mobile pool cleaning & chemical balancing. Crystal clear results, sustainable technology.</p></div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#">Pool Services</a></li><li><a href="#">Pricing</a></li><li><a href="#">How It Works</a></li><li><a href="#">Contact Us</a></li></ul></div>
+    <div class="footer-col"><h4>Resources</h4><ul><li><a href="#">Pool Care Guide</a></li><li><a href="#">Chemical Safety</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+    <div class="footer-col"><h4>Connect</h4><ul><li><a href="#"><i class="fab fa-facebook-f"></i> Facebook</a></li><li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li><li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li></ul></div>
+  </div>
+  <div class="copyright">© 2026 Bluewave Pool Services — Mobile-first chemistry & cleaning. All rights reserved.</div>
+</footer>
+
+<script>
+  (function() {
+    const htmlEl = document.documentElement;
+    const mobileMenu = document.getElementById('mobileNavMenu');
+    const overlay = document.getElementById('mobileOverlay');
+    const hamburger = document.getElementById('hamburger');
+    const themeToggle = document.getElementById('themeToggle');
+    const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+    const rtlToggle = document.getElementById('rtlToggle');
+    const mobileRtlToggle = document.getElementById('mobileRtlToggle');
+    const rtlSpan = document.getElementById('rtlButtonText');
+    const mobileRtlSpan = document.getElementById('mobileRtlButtonText');
+
+    function closeMenu() { if(mobileMenu){ mobileMenu.classList.remove('open'); if(overlay) overlay.classList.remove('active'); document.body.style.overflow = ''; if(hamburger) hamburger.innerHTML = '<i class="fas fa-bars"></i>';} }
+    function openMenu() { if(mobileMenu){ mobileMenu.classList.add('open'); if(overlay) overlay.classList.add('active'); document.body.style.overflow = 'hidden'; if(hamburger) hamburger.innerHTML = '<i class="fas fa-times"></i>';} }
+    function toggleMenu() { if(mobileMenu && mobileMenu.classList.contains('open')) closeMenu(); else openMenu(); }
+    if (hamburger) hamburger.addEventListener('click', toggleMenu);
+    if (overlay) overlay.addEventListener('click', closeMenu);
+
+    function setTheme(isDark) {
+      if (isDark) htmlEl.classList.add('dark'); else htmlEl.classList.remove('dark');
+      const moonIcon = document.querySelector('#themeToggle i');
+      if (moonIcon) moonIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+      const mobileToggleText = document.getElementById('mobileThemeToggle');
+      if (mobileToggleText) mobileToggleText.innerHTML = isDark ? '<i class="fas fa-sun"></i> Light Mode' : '<i class="fas fa-moon"></i> Dark Mode';
+      localStorage.setItem('bluewaveTheme', isDark ? 'dark' : 'light');
+    }
+    function toggleTheme() { setTheme(!htmlEl.classList.contains('dark')); }
+    if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
+    if (mobileThemeToggle) mobileThemeToggle.addEventListener('click', toggleTheme);
+
+    function setDirection(isRtl) {
+      if (isRtl) { htmlEl.setAttribute('dir', 'rtl'); if(rtlSpan) rtlSpan.textContent = 'LTR'; if(mobileRtlSpan) mobileRtlSpan.textContent = 'LTR Mode'; }
+      else { htmlEl.setAttribute('dir', 'ltr'); if(rtlSpan) rtlSpan.textContent = 'RTL'; if(mobileRtlSpan) mobileRtlSpan.textContent = 'RTL Mode'; }
+      localStorage.setItem('bluewaveDirection', isRtl ? 'rtl' : 'ltr');
+      closeMenu();
+    }
+    function toggleRTL() { setDirection(htmlEl.getAttribute('dir') !== 'rtl'); }
+    if (rtlToggle) rtlToggle.addEventListener('click', toggleRTL);
+    if (mobileRtlToggle) mobileRtlToggle.addEventListener('click', toggleRTL);
+
+    const savedTheme = localStorage.getItem('bluewaveTheme');
+    if (savedTheme === 'dark') setTheme(true); else setTheme(false);
+    const savedDir = localStorage.getItem('bluewaveDirection');
+    if (savedDir === 'rtl') setDirection(true); else setDirection(false);
+    if (mobileMenu) mobileMenu.classList.remove('open');
+    if (overlay) overlay.classList.remove('active');
+    document.body.style.overflow = '';
+    window.addEventListener('resize', () => { if (window.innerWidth >= 1280) closeMenu(); });
+  })();
+</script>
+</body>
+</html>
